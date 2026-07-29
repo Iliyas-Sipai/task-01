@@ -7,7 +7,8 @@ import ManageTask from "./componets/ManageTask";
 import CreateTask from "./componets/CreateTask";
 import Tasks from "./componets/Tasks";
 import LoginCopo from "./componets/LoginCopo";
-import ProtectedRoute from "./components/";
+import ProtectedRoute from "./componets/ProtectedRoute";
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 function App() {
   return (
