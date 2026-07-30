@@ -1,48 +1,54 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
-import "./App.css";
-import ManageTask from "./componets/ManageTask";
-import CreateTask from "./componets/CreateTask";
-import Tasks from "./componets/Tasks";
-import LoginCopo from "./componets/LoginCopo";
-import ProtectedRoute from "./componets/ProtectedRoute";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./componet/ProtectedRoute";
+import Navbar from "./componet/Navbar";
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LoginCopo from "./pages/LoginCopo";
+import Tasks from "./pages/Tasks";
+import CreateTask from "./pages/CreateTask";
+import ManageTasks from "./pages/ManageTask";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 function App() {
   return (
-    <>
+    <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginCopo />} />
-          <Route
-            path="/tasks"
-            element={
-              <ProtectedRoute>
-                <Tasks />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/tasks/new"
-            element={
-              <ProtectedRoute>
-                <CreateTask />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/tasks/manage"
-            element={
-              <ProtectedRoute>
-                <ManageTask />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+        <div className="min-h-screen bg-slate-50 font-sans">
+          <Navbar />
+          <Routes>
+            <Route path="/login" element={<LoginCopo />} />
+            <Route
+              path="/tasks"
+              element={
+                <ProtectedRoute>
+                  <Tasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tasks/new"
+              element={
+                <ProtectedRoute>
+                  <CreateTask />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tasks/manage"
+              element={
+                <ProtectedRoute>
+                  <ManageTasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/tasks" replace />} />
+          </Routes>
+          <ToastContainer position="top-right" autoClose={2500} />
+        </div>
       </BrowserRouter>
-    </>
+    </AuthProvider>
   );
 }
 
