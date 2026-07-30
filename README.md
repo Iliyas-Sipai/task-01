@@ -1,16 +1,59 @@
-# React + Vite
+# 🚀 Task & Project Tracker Board (4-Page React SPA)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive, and robust **Task & Project Tracker Board** built using React.js, Tailwind CSS, Axios, and React Router DOM. This application features session persistence, client-side route protection, and full CRUD operations integrated with dummy REST APIs.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📌 Project Features
 
-## React Compiler
+- **🔐 Authentication & Session Persistence:**
+  - Login authentication using ReqRes API.
+  - Persistent login session using `localStorage`.
+  - Fallback authentication mechanism for test stability.
+  - Responsive Navbar with a global **Sign Out** button.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **🛡️ Protected Client-Side Routing:**
+  - Public `/login` route.
+  - Protected routes (`/tasks`, `/tasks/new`, `/tasks/manage`) guarded via `<ProtectedRoute />`.
+  - Automatic redirection for unauthorized users.
 
-## Expanding the ESLint configuration
+- **🔄 Full REST API CRUD Integration:**
+  - **GET (Read):** Fetches task list with completion progress indicators and status filters (`All`, `Completed`, `Pending`).
+  - **PATCH (Update Status):** Instant task status toggling synced asynchronously.
+  - **POST (Create):** Multi-field task creation form (Title, Priority, Category, Date) with validation.
+  - **PUT (Update Title):** Inline editor for title modification in management table.
+  - **DELETE (Delete Task):** Single row deletion and bulk selection clearing utilities.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **🎨 UI/UX & Feedback Experience:**
+  - Animated loading indicators during API requests.
+  - Responsive navigation with mobile menu drawer.
+  - Contextual Toast alerts (`react-toastify`) for action confirmations and network errors.
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+- **Frontend Library:** React.js (Vite)
+- **Styling:** Tailwind CSS
+- **Routing:** `react-router-dom` (v6+)
+- **HTTP Client:** `axios`
+- **Icons:** `lucide-react`
+- **Notifications:** `react-toastify`
+
+---
+
+## 🚀 Getting Started
+
+Follow these instructions to run the project locally on your machine.
+
+### Prerequisites
+
+Make sure you have Node.js installed (v16.x or higher recommended).
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/your-username/task-tracker.git](https://github.com/your-username/task-tracker.git)
+   cd task-tracker
+   ```
